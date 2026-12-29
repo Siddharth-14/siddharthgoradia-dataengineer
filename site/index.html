@@ -3,80 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Siddharth Goradia: tests for AI that says it's done</title>
-<meta name="description" content="Data engineer moving into AI product management. I build small tests that check whether AI did what it said.">
+<title>Siddharth Goradia, moving into AI product management</title>
+<meta name="description" content="I'm a data engineer in Mumbai moving into AI product management. See what I've built, what I decided and what happened.">
 <meta name="google-site-verification" content="Ds7vYxLeq6bDU40Nqkk2osy9FUESjzuJ2t-mTD5Hu7c">
-<meta property="og:type" content="website">
-<meta property="og:title" content="An AI says the job is done. Do you believe it?">
-<meta property="og:description" content="Three claims to judge, and seven tests by Siddharth Goradia.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Siddharth Goradia">
+<meta property="og:description" content="I build AI products, then I check whether they work.">
 <meta property="og:url" content="https://siddharthgoradia-dataengineer.netlify.app/">
 <meta property="og:image" content="https://siddharthgoradia-dataengineer.netlify.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A claim from an AI agent, your replacement walker is ordered, with the words is ordered marked.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b3d3a'/%3E%3Crect x='2' y='6' width='12' height='5' fill='%23ffd43b'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f7c9b6'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-weight='700' font-size='17' text-anchor='middle' fill='%231b2142'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#tests">Skip to the tests</a>
-<header class="hero">
-  <nav class="wrap" aria-label="Main"><b>Siddharth Goradia</b><span><a href="#tests">Tests</a><a href="#me">Background</a><a href="https://github.com/Siddharth-14">GitHub</a><a href="https://www.linkedin.com/in/siddharthgoradia">LinkedIn</a></span></nav>
-  <div class="wrap">
-    <h1>I'm a data engineer moving into AI product management. I build tests that catch AI saying it did something it didn't.</h1>
-    <section id="game" aria-labelledby="ask">
-      <p id="ask"><span id="round">Your turn.</span> An AI agent just sent this. Do you believe it?</p>
-      <blockquote id="claim">Your replacement walker <mark>is ordered</mark>. It should arrive on Thursday.</blockquote>
-      <div id="choose" class="buttons"><button data-v="yes">I believe it</button><button data-v="no">I doubt it</button></div>
-      <div id="answer" hidden>
-        <p id="verdict" tabindex="-1"></p>
-        <h2>What the log shows</h2>
-        <ol id="log"></ol>
-        <div class="buttons"><button id="next">Next claim</button><a id="source" href="https://claim-check-audit.netlify.app">See the test behind this</a></div>
-      </div>
-      <noscript><p>The log shows the order step never ran. <a href="https://claim-check-audit.netlify.app">See the test behind this</a>.</p></noscript>
-      <p class="small">I made these three cases up. Each copies a kind of mistake from one of the tests below.</p>
-    </section>
+<a class="skip" href="#work">Skip to my work</a>
+<header>
+  <nav class="wrap" aria-label="Main"><a class="name" href="#top">Siddharth Goradia</a><span><a href="#work">Work</a><a href="#about">About</a><a href="Siddharth_Goradia_Resume.pdf">Resume</a><a href="#contact">Contact</a></span></nav>
+  <div class="wrap hero" id="top">
+    <div>
+      <h1><span>Hi, I'm Siddharth.</span> I build AI products, then I&nbsp;check whether they&nbsp;work.</h1>
+      <p class="intro">I'm a data engineer in Mumbai, moving into AI product management. At work, I scoped and led an AI proof of concept that's now approved to scale up. On Saturdays, I find a problem a company has talked about in public and build something for it.</p>
+      <p class="actions"><a class="button" href="#work">See my work</a><a href="Siddharth_Goradia_Resume.pdf">Read my resume</a></p>
+    </div>
+    <div class="desk">
+      <a href="#approval"><img src="img/approval.webp" width="1280" height="800" alt="Approval Gap Check, open on a new hire's access request"></a>
+      <a href="#quote"><img src="img/quote.webp" width="1280" height="800" alt="Quote Desk Check, showing its scoreboard"></a>
+      <a href="#lead"><img src="img/lead.webp" width="1280" height="800" alt="Lead Check, showing its leaderboard"></a>
+    </div>
   </div>
 </header>
 <main>
-  <section id="tests"><div class="wrap">
-    <h2>Seven questions I tested</h2>
-    <p class="lead">Open one for the method and where it falls short.</p>
-    <div id="list">
-      <details><summary><b>Can a grader spot a failure by reading the chat?</b><span>It passed 9 of 11 runs that had gone wrong.</span></summary>
-        <div><p>I scripted 24 agent runs in a small made-up shop and gave them to three graders. The one that read only the chat missed most failures. Checking the final state against a few simple rules caught all 11.</p><p>The model judge was small, and I ran it once.</p><p class="links"><a href="https://world-check-demo.netlify.app">Open World Check</a><a href="https://github.com/Siddharth-14/world-check">Code</a></p></div></details>
-      <details><summary><b>Would this benchmark lead survive different tasks?</b><span>A 0.5-point lead flipped in 43% of redraws.</span></summary>
-        <div><p>I ran three search setups on 40 list-finding tasks, then redrew the tasks 2,000 times to see how often first place changed hands.</p><p>40 tasks is small, and they all come from Wikidata.</p><p class="links"><a href="https://siddharth-14.github.io/lead-check/">Open Lead Check</a><a href="https://github.com/Siddharth-14/lead-check">Code</a></p></div></details>
-      <details><summary><b>Did the agent really do what it said?</b><span>My checker caught 2 of 3 false claims, with 7 false alarms.</span></summary>
-        <div><p>It pulls each claim out of an agent's message and compares it with the event log. This result is from 18 runs I kept aside until the checker was finished.</p><p>Three false claims is far too few to trust the rate. The false alarms are the real problem here.</p><p class="links"><a href="https://claim-check-audit.netlify.app">Open Claim Check</a><a href="https://github.com/Siddharth-14/claim-check">Code</a></p></div></details>
-      <details><summary><b>Will a model admit the filing doesn't say?</b><span>Yes, 12 times out of 12. It also missed answers that were there.</span></summary>
-        <div><p>I asked 36 questions about 12 public company filings. The model never guessed when a filing was silent. Letting it search again cut the missed answers from 5 to 1, out of 24.</p><p>One small model, and one person checked the labels.</p><p class="links"><a href="https://siddharth-14.github.io/fail-loudly-check/">Open Fail Loudly Check</a><a href="https://github.com/Siddharth-14/fail-loudly-check">Code</a></p></div></details>
-      <details><summary><b>Who approved this workflow?</b><span>A simple reviewer caught 9 of 12 planted defects.</span></summary>
-        <div><p>I planted missing approvals and over-broad permissions in 12 of 24 IT workflows drafted by AI. The three it missed needed facts from the connected system, which no reviewer could see in the draft.</p><p>I wrote both the defects and the rules, so treat this as a harness, not a benchmark.</p><p class="links"><a href="https://approval-gap-check.netlify.app">Open Approval Gap Check</a><a href="https://github.com/Siddharth-14/approval-gap-check">Code</a></p></div></details>
-      <details><summary><b>Which security flags deserve a person's time?</b><span>A small model raised 72.5 false alarms per 100 safe tools.</span></summary>
-        <div><p>I scored 120 descriptions of tools that AI agents use, 40 of them poisoned. A larger model raised no false alarms and still caught 31 of the 40.</p><p>The poisoned examples are synthetic, and I spot-checked the labels instead of reviewing every row.</p><p class="links"><a href="https://github.com/Siddharth-14/flag-check-">Flag Check on GitHub</a></p></div></details>
-      <details><summary><b>Is this quote request ready to price?</b><span>All 19 incomplete requests were held back.</span></summary>
-        <div><p>An agent reads 30 manufacturing quote emails and holds the price until the missing specs arrive. The model kept filling in units it couldn't see, so a plain rule now rejects those.</p><p>The emails are made up, and 30 is a small set.</p><p class="links"><a href="https://quote-desk-check.netlify.app">Open Quote Desk Check</a><a href="https://github.com/Siddharth-14/quote-desk-check">Code</a></p></div></details>
+<section id="work" class="wrap">
+  <h2>Work I'd like to talk about</h2>
+
+  <article id="reports">
+    <figure class="sky">
+      <svg viewBox="0 0 640 400" role="img" aria-labelledby="rt"><title id="rt">Seven separate reports sorted into three groups of similar ones</title>
+        <defs><g id="bars"><rect width="92" height="70" rx="5" fill="#fff"/><rect x="12" y="38" width="13" height="20" fill="#2442c8"/><rect x="31" y="24" width="13" height="34" fill="#2442c8"/><rect x="50" y="31" width="13" height="27" fill="#2442c8"/><rect x="69" y="14" width="13" height="44" fill="#2442c8"/></g><g id="line"><rect width="92" height="70" rx="5" fill="#fff"/><path d="M12 52 31 34 50 42 80 16" fill="none" stroke="#c2402a" stroke-width="5"/></g><g id="grid"><rect width="92" height="70" rx="5" fill="#fff"/><path d="M12 18H80M12 35H80M12 52H80" stroke="#1b7a55" stroke-width="6"/></g></defs>
+        <g><use href="#bars" x="30" y="48"/><use href="#grid" x="136" y="48"/><use href="#line" x="30" y="132"/><use href="#bars" x="136" y="132"/><use href="#line" x="30" y="216"/><use href="#bars" x="136" y="216"/><use href="#grid" x="30" y="300"/></g>
+        <path d="M262 200H342M324 182 342 200 324 218" fill="none" stroke="#1b2142" stroke-width="5"/>
+        <g><use href="#bars" x="386" y="52"/><use href="#bars" x="404" y="66"/><use href="#bars" x="422" y="80"/><use href="#line" x="386" y="178"/><use href="#line" x="404" y="192"/><use href="#grid" x="386" y="290"/><use href="#grid" x="404" y="304"/></g>
+        <g font-size="22" font-weight="600" fill="#1b2142"><text x="536" y="125">Merge</text><text x="518" y="236">Merge</text><text x="518" y="348">Merge</text></g>
+      </svg>
+      <figcaption>My sketch of the idea. It isn't client data.</figcaption>
+    </figure>
+    <div class="case">
+      <h3>Deciding which reports to merge</h3>
+      <p class="where">Capgemini, for a Fortune 100 tech client. 2025 to now.</p>
+      <p>The client needed to consolidate and move its Power BI reports, and had to know which ones overlapped.</p>
+      <p><b>My part.</b> I scoped the proof of concept, set the build priorities, ran the stakeholder reviews and wrote much of the code. It scores every report on how similar and how complex it is.</p>
+      <p><b>What happened.</b> It's approved to scale up.</p>
     </div>
-  </div></section>
-  <section id="me"><div class="wrap">
-    <h2>Now check me</h2>
-    <dl>
-      <div><dt>Capgemini, data engineer</dt><dd>Since September 2025. I build ESG reporting pipelines for a Fortune 100 tech client. I also lead an AI proof of concept that scores Power BI reports for similarity, now approved to scale up.</dd></div>
-      <div><dt>RajDeep Steel, digital transformation lead</dt><dd>June 2024 to July 2025, mostly remote. I ran the company's first technology overhaul, from shop-floor logs to live profit and loss reporting.</dd></div>
-      <div><dt>SAP, big data engineering intern</dt><dd>May to December 2023, Vancouver. I built customer segments that the growth team used for targeting.</dd></div>
-      <div><dt>ZS Associates, data engineering associate</dt><dd>July 2021 to July 2022, Pune. I worked on pipelines that handled 5 TB of pharmaceutical research data a day.</dd></div>
-      <div><dt>Publicis Sapient, data engineering intern</dt><dd>January to June 2021, Gurgaon. I studied why a telecom client's customers left at renewal.</dd></div>
-      <div><dt>Simon Fraser University</dt><dd>M.Sc. in Professional Computer Science, 2022 to 2024. I won the 2023 Innovation Prize and worked as a graduate teaching assistant.</dd></div>
-      <div><dt>Vellore Institute of Technology</dt><dd>B.Tech in Computer Science and Engineering, 2017 to 2021.</dd></div>
-      <div><dt>Certifications</dt><dd>Databricks Data Engineer Professional and Associate, AWS AI Practitioner.</dd></div>
-      <div><dt>Research</dt><dd>Co-author of <a href="https://doi.org/10.1109/AIMV53313.2021.9670972">an IEEE paper</a> on predicting where amphibians live near road construction. A second paper, on semantic debt in RAG systems, is under review.</dd></div>
-    </dl>
-  </div></section>
+  </article>
+
+  <article id="quote">
+    <figure class="butter"><a href="https://quote-desk-check.netlify.app"><img src="img/quote.webp" width="1280" height="800" loading="lazy" alt="Quote Desk Check scoreboard: 19 of 19 incomplete requests held back"></a></figure>
+    <div class="case">
+      <h3>Stopping an AI from pricing half an order</h3>
+      <p class="where">Quote Desk Check. A Saturday build.</p>
+      <p>Factories get quote requests by email, often with a detail missing. An agent that prices one anyway creates a wrong quote.</p>
+      <p><b>The decision.</b> The model reads the email, but it never decides whether the order is ready. A plain rule does. That mattered, because the model kept filling in units it couldn't see.</p>
+      <p><b>What happened.</b> All 19 incomplete requests were held back, out of 30. The emails are made up, so real inboxes are the next test.</p>
+      <p class="links"><a href="https://quote-desk-check.netlify.app">Try it</a><a href="https://github.com/Siddharth-14/quote-desk-check">See the code</a></p>
+    </div>
+  </article>
+
+  <article id="approval">
+    <figure class="mint"><a href="https://approval-gap-check.netlify.app"><img src="img/approval.webp" width="1280" height="800" loading="lazy" alt="Approval Gap Check flagging a missing approval in an onboarding workflow"></a></figure>
+    <div class="case">
+      <h3>Catching the approval an AI forgot</h3>
+      <p class="where">Approval Gap Check. A Saturday build.</p>
+      <p>When AI drafts an IT workflow, it can skip an approval or hand out too much access. Someone has to notice.</p>
+      <p><b>The decision.</b> Keep the reviewer to two simple rules, and plant 12 mistakes in 24 drafts to see what it misses.</p>
+      <p><b>What happened.</b> The rules caught 9 of the 12, with 2 false alarms. The other 3 couldn't be seen in the draft at all, so the next version needs to read the connected system.</p>
+      <p class="links"><a href="https://approval-gap-check.netlify.app">Try it</a><a href="https://github.com/Siddharth-14/approval-gap-check">See the code</a></p>
+    </div>
+  </article>
+
+  <article id="lead">
+    <figure class="peach"><a href="https://siddharth-14.github.io/lead-check/"><img src="img/lead.webp" width="1280" height="800" loading="lazy" alt="Lead Check asking whether a benchmark lead would survive a different set of tasks"></a></figure>
+    <div class="case">
+      <h3>Asking if the winning model really won</h3>
+      <p class="where">Lead Check. A Saturday build.</p>
+      <p>Teams pick AI tools from leaderboards where first and second place can be a point apart.</p>
+      <p><b>The decision.</b> I tested the leaderboard instead of the tools: same setups, 40 tasks, redrawn 2,000 times.</p>
+      <p><b>What happened.</b> A 0.5-point lead changed hands in 43% of redraws. You can paste in your own scores and check yours.</p>
+      <p class="links"><a href="https://siddharth-14.github.io/lead-check/">Try it</a><a href="https://github.com/Siddharth-14/lead-check">See the code</a></p>
+    </div>
+  </article>
+
+  <div class="more">
+    <h3>More Saturdays</h3>
+    <ul>
+      <li><a href="https://claim-check-audit.netlify.app">Claim Check</a> compares what an agent says it did with its log.</li>
+      <li><a href="https://world-check-demo.netlify.app">World Check</a> shows how an AI grader can pass a failed run.</li>
+      <li><a href="https://siddharth-14.github.io/fail-loudly-check/">Fail Loudly Check</a> tests if a model will admit a filing doesn't say.</li>
+      <li><a href="https://github.com/Siddharth-14/flag-check-">Flag Check</a> counts the false alarms in AI security flags.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="about"><div class="wrap">
+  <h2>How I got here</h2>
+  <div class="story">
+    <p>I started at ZS Associates in Pune, on pipelines that handled 5&nbsp;TB of pharmaceutical research data a day. Then I moved to Vancouver for a master's at Simon Fraser University, where I won the 2023 Innovation Prize, and interned at SAP.</p>
+    <p>Next came a steel company. At RajDeep Steel I led its first technology overhaul. Logging thousands of short machine stops recovered 15% of hidden production capacity. I also trained floor operators who had never used a digital tool, until it became part of their day.</p>
+    <p>Now I'm at Capgemini in Mumbai. I work each week with sustainability, legal and finance teams, and turn changing regulations into something engineers can build.</p>
+    <p>Away from work I'm learning French, playing strategy games and writing about applied AI on LinkedIn every week.</p>
+  </div>
+  <table>
+    <caption>Where I've worked and studied</caption>
+    <tbody>
+      <tr><th scope="row">Capgemini</th><td>Data engineer</td><td>Sep 2025 to now</td></tr>
+      <tr><th scope="row">RajDeep Steel</th><td>Digital transformation lead</td><td>Jun 2024 to Jul 2025</td></tr>
+      <tr><th scope="row">SAP</th><td>Big data engineering intern</td><td>May to Dec 2023</td></tr>
+      <tr><th scope="row">Simon Fraser University</th><td>M.Sc., Professional Computer Science</td><td>2022 to 2024</td></tr>
+      <tr><th scope="row">ZS Associates</th><td>Data engineering associate</td><td>Jul 2021 to Jul 2022</td></tr>
+      <tr><th scope="row">Publicis Sapient</th><td>Data engineering intern</td><td>Jan to Jun 2021</td></tr>
+      <tr><th scope="row">VIT</th><td>B.Tech, Computer Science and Engineering</td><td>2017 to 2021</td></tr>
+    </tbody>
+  </table>
+  <p class="certs">I also hold Databricks Data Engineer Professional and Associate certifications, and AWS AI Practitioner.</p>
+</div></section>
 </main>
-<footer><div class="wrap"><p>Think one of these tests is wrong? Tell me where.</p><p class="links"><a href="https://www.linkedin.com/in/siddharthgoradia">Message me on LinkedIn</a><a href="https://github.com/Siddharth-14">Open an issue on GitHub</a></p></div></footer>
-<script src="app.js"></script>
+<footer id="contact"><div class="wrap">
+  <h2>Hiring for an AI product role? Let's talk.</h2>
+  <p class="mail"><a href="mailto:siddharth.rajesh.goradia@gmail.com">siddharth.rajesh.goradia<wbr>@gmail.com</a></p>
+  <p class="links"><a href="https://www.linkedin.com/in/siddharthgoradia">Message me on LinkedIn</a><a href="Siddharth_Goradia_Resume.pdf">Read my resume</a><a href="https://github.com/Siddharth-14">See my GitHub</a></p>
+</div></footer>
 </body>
 </html>
