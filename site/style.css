@@ -13,7 +13,7 @@ a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: .22
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 3px; }
 .skip { position: absolute; left: -99rem; padding: .75rem 1rem; background: #fff; } .skip:focus { left: 1rem; top: 1rem; z-index: 9; }
 
-header { background: var(--peach); overflow: hidden; }
+header { background: var(--sky); overflow: hidden; }
 nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 2rem; padding-block: 1rem; }
 nav a { display: inline-block; padding-block: .6rem; text-decoration: none; } nav a:hover { text-decoration: underline; }
 nav span { display: flex; flex-wrap: wrap; gap: 0 1.6rem; } .name { font-weight: 700; }
@@ -24,7 +24,7 @@ h1 span { display: block; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 2rem; font-weight: 600; } .actions a { padding-block: .8rem; }
 .button { padding-inline: 1.5rem; border-radius: 99px; background: var(--ink); color: #fff; text-decoration: none; } .button:hover { background: var(--blue); color: #fff; }
 .desk { position: relative; aspect-ratio: 1 / .98; }
-.desk a { position: absolute; width: 76%; border: 6px solid #fff; border-radius: 6px; background: #fff; box-shadow: 0 14px 30px -12px #6b2f1c80; transition: transform .25s ease-out; }
+.desk a { position: absolute; width: 76%; border: 6px solid #fff; border-radius: 6px; background: #fff; box-shadow: 0 14px 30px -12px #1b2f6b80; transition: transform .25s ease-out; }
 .desk a:nth-child(1) { right: -4%; top: 0; transform: rotate(4deg); } .desk a:nth-child(2) { left: 0; top: 25%; transform: rotate(-5deg); } .desk a:nth-child(3) { right: 0; bottom: 0; transform: rotate(2deg); }
 .desk a:hover, .desk a:focus-visible { transform: rotate(0) scale(1.03); z-index: 2; }
 
