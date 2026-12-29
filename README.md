@@ -1,42 +1,11 @@
-# Siddharth Goradia - Data Engineer Portfolio
+# siddharthgoradia-dataengineer
 
-## Overview
-This repository showcases a web-based data engineering project developed using TypeScript, Tailwind CSS, and other related tools. It aims to demonstrate skills in building scalable, data-driven applications, and solutions for data engineering tasks.
+My portfolio: three made-up claims from an AI agent to judge, seven tests I've built, and my background.
 
-## Project Structure
-- **client**: Front-end application
-- **server**: Back-end services
-- **shared**: Shared components and utilities
-- **.gitignore**: Git ignore file
-- **drizzle.config.ts**: Configuration for the Drizzle ORM (if applicable)
-- **tailwind.config.ts**: Tailwind CSS configuration
-- **vite.config.ts**: Vite bundler configuration
+Plain HTML, CSS and JavaScript in `site/`. There's no framework and nothing to install.
 
-## Technologies Used
-- TypeScript
-- Tailwind CSS
-- Vite
-- Drizzle (ORM)
+```bash
+python3 -m http.server -d site
+```
 
-## Setup and Installation
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Siddharth-14/siddharthgoradia-dataengineer.git
-   cd siddharthgoradia-dataengineer
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
-## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Contact
-Siddharth Goradia
+Font: Familjen Grotesk (OFL, licence in `site/fonts`).
